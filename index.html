@@ -29,14 +29,14 @@
   <div class="two"><div>
    <p><b>अकोला हमदर्द</b> अकोला और आसपास के जिलों की खबरों के लिए समर्पित स्थानीय समाचार मंच है। हम गाँव, मोहल्ले और शहर की उन खबरों को सामने लाते हैं जो आम नागरिक के जीवन से जुड़ी हैं।</p>
    <p>हमारी टीम खबर की पुष्टि करके ही उसे प्रकाशित करती है। किसानों, विद्यार्थियों, व्यापारियों और महिलाओं की समस्याओं को प्रशासन तक पहुँचाना हमारा रोज़ का काम है।</p></div>
-   <div class="stats"><div class="stat"><b>15+</b>वर्षों का अनुभव</div><div class="stat"><b>10</b>तालुकों में संवाददाता</div><div class="stat"><b>50K</b>दैनिक पाठक</div><div class="stat"><b>24×7</b>समाचार सेवा</div></div>
+   <div class="stats"><div class="stat"><b>25+</b>वर्षों का अनुभव</div><div class="stat"><b>10</b>तालुकों में संवाददाता</div><div class="stat"><b>50K</b>दैनिक पाठक</div><div class="stat"><b>24×7</b>समाचार सेवा</div></div>
   </div>
  </div></section>
 
  <section id="vision"><div class="wrap">
   <div class="sh"><h2>विज़न और मिशन</h2></div>
   <div class="vm">
-   <div class="box v"><h3>हमारा विज़न</h3><p>एक ऐसा जागरूक और सशक्त एक ऐसा न्यूज़ प्लेटफार्म नागरिको तक पहुचाये, जहाँ हर नागरिक को सच्ची, निष्पक्ष और समय पर जानकारी मिले और हर आवाज़ सुनी जाए।</p></div>
+   <div class="box v"><h3>हमारा विज़न</h3><p>एक ऐसा जागरूक और सशक्त अकोला, जहाँ हर नागरिक को सच्ची, निष्पक्ष और समय पर जानकारी मिले और हर आवाज़ सुनी जाए।</p></div>
    <div class="box m" id="mission"><h3>हमारा मिशन</h3><ul><li>हर खबर की जाँच के बाद ही प्रकाशन</li><li>ग्रामीण और स्थानीय मुद्दों को प्राथमिकता</li><li>जनहित में प्रशासन से सवाल पूछना</li><li>युवाओं में पत्रकारिता का प्रशिक्षण</li></ul></div>
   </div>
  </div></section>
@@ -57,19 +57,18 @@
     <button class="btn" type="submit">संदेश भेजें</button><div id="sent" class="ok" hidden></div>
    </form>
    <div class="addr" id="address"><h3>पता</h3>
-    <p><b>अकोला हमदर्द कार्यालय</b><br>हमदर्द विल्ला,जूना शहर,<br>अकोला, महाराष्ट्र – 444001</p>
-    <p>📞 <a href="tel:+919850469377">+91 9850469377</a></p>
-     <p>📞 <a href="tel:+918421068392">+91 8421068392</a></p>
-    <p>✉ <a href="mailto:newsakolahamdard@gmail.com">newsakolahamdard@gmail.com</a></p>
-    <p>🕘 पुरे सप्ताह</p>
-    </div>
+    <p><b>अकोला हमदर्द कार्यालय</b><br>गांधी रोड, टावर चौक के पास,<br>अकोला, महाराष्ट्र – 444001</p>
+    <p>📞 <a href="tel:+910000000000">+91 00000 00000</a></p>
+    <p>✉ <a href="mailto:news@akolahamdard.example">news@akolahamdard.example</a></p>
+    <p>🕘 सोमवार – शनिवार: सुबह 9:00 से रात 8:00</p>
+    <p style="font-size:14px;opacity:.85">नोट: पता, फ़ोन और ईमेल नमूना जानकारी हैं। अपनी असली जानकारी से बदलें।</p></div>
   </div>
  </div></section>
 </main>
 <div id="ftr"></div>
 <script src="app.js"></script>
 <script>
-chrome('home');
+loadNews().then(()=>{chrome('home');
 const $=s=>document.querySelector(s);
 let cur=new URLSearchParams(location.search).get('cat')||'all';
 if(cur!=='all'&&!CATS[cur])cur='all';
@@ -84,6 +83,7 @@ $('#teamgrid').innerHTML=[['राजेश देशमुख','प्रधा
 $('#cform').onsubmit=e=>{e.preventDefault();let ok=true;
  [['n',v=>v.length<2,'कृपया अपना नाम लिखें।'],['e',v=>!/^\S+@\S+\.\S+$/.test(v),'कृपया सही ईमेल पता लिखें।'],['m',v=>v.length<10,'संदेश कम से कम 10 अक्षर का होना चाहिए।']].forEach(([id,bad,msg])=>{const b=bad($('#'+id).value.trim());document.querySelector(`[data-for=${id}]`).textContent=b?msg:'';if(b)ok=false});
  if(!ok)return;const s=$('#sent');s.hidden=false;s.textContent='धन्यवाद '+$('#n').value.trim()+'! आपका संदेश मिल गया है। हम जल्द ही संपर्क करेंगे।';e.target.reset()};
+});
 </script>
 </body>
 </html>

@@ -42,7 +42,7 @@
 <div id="ftr"></div>
 <script src="app.js"></script>
 <script>
-chrome('news');
+loadNews().then(()=>{chrome('news');
 const $=s=>document.querySelector(s);
 const id=new URLSearchParams(location.search).get('id');
 const n=NEWS.find(x=>x.id===id)||NEWS[0];
@@ -59,6 +59,7 @@ tick();setInterval(tick,1000);
 $('#wa').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(n.title+' '+location.href),'_blank','noopener');
 $('#copy').onclick=async()=>{const b=$('#copy');try{await navigator.clipboard.writeText(location.href);b.textContent='कॉपी हो गया'}catch(e){b.textContent='कॉपी नहीं हुआ'}setTimeout(()=>b.textContent='लिंक कॉपी करें',2000)};
 $('#print').onclick=()=>window.print();
+});
 </script>
 </body>
 </html>
