@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>अकोला हमदर्द</title>
+<meta name="description" content="अकोला हमदर्द - अकोला और आसपास की ताज़ा खबरें">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&family=Yatra+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="hdr"></div>
+<main>
+ <div class="hero"><div class="wrap">
+  <h1>अकोला हमदर्द</h1>
+  <p>अकोला और आसपास के जिलों की सच्ची, निष्पक्ष और समय पर खबरें, सीधे आपके मोबाइल पर।</p>
+  <a class="btn alt" href="#news">ताज़ा खबरें पढ़ें</a> <a class="btn" style="background:transparent;border:2px solid var(--yellow2)" href="#contact">खबर भेजें</a>
+ </div></div>
+
+ <section id="news"><div class="wrap">
+  <div class="sh"><h2>ताज़ा समाचार</h2></div>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div class="grid" id="grid"></div>
+ </div></section>
+
+ <section id="about" class="alt-bg"><div class="wrap">
+  <div class="sh"><h2>हमारे बारे में</h2></div>
+  <div class="two"><div>
+   <p><b>अकोला हमदर्द</b> अकोला और आसपास के जिलों की खबरों के लिए समर्पित स्थानीय समाचार मंच है। हम गाँव, मोहल्ले और शहर की उन खबरों को सामने लाते हैं जो आम नागरिक के जीवन से जुड़ी हैं।</p>
+   <p>हमारी टीम खबर की पुष्टि करके ही उसे प्रकाशित करती है। किसानों, विद्यार्थियों, व्यापारियों और महिलाओं की समस्याओं को प्रशासन तक पहुँचाना हमारा रोज़ का काम है।</p></div>
+   <div class="stats"><div class="stat"><b>25+</b>वर्षों का अनुभव</div><div class="stat"><b>10</b>तालुकों में संवाददाता</div><div class="stat"><b>50K</b>दैनिक पाठक</div><div class="stat"><b>24×7</b>समाचार सेवा</div></div>
+  </div>
+ </div></section>
+
+ <section id="vision"><div class="wrap">
+  <div class="sh"><h2>विज़न और मिशन</h2></div>
+  <div class="vm">
+   <div class="box v"><h3>हमारा विज़न</h3><p>एक ऐसा जागरूक और सशक्त अकोला, जहाँ हर नागरिक को सच्ची, निष्पक्ष और समय पर जानकारी मिले और हर आवाज़ सुनी जाए।</p></div>
+   <div class="box m" id="mission"><h3>हमारा मिशन</h3><ul><li>हर खबर की जाँच के बाद ही प्रकाशन</li><li>ग्रामीण और स्थानीय मुद्दों को प्राथमिकता</li><li>जनहित में प्रशासन से सवाल पूछना</li><li>युवाओं में पत्रकारिता का प्रशिक्षण</li></ul></div>
+  </div>
+ </div></section>
+
+ <section id="team" class="alt-bg"><div class="wrap">
+  <div class="sh"><h2>हमारी टीम</h2></div>
+  <div class="team" id="teamgrid"></div>
+ </div></section>
+
+ <section id="contact"><div class="wrap">
+  <div class="sh"><h2>संपर्क करें</h2></div>
+  <div class="contact">
+   <form id="cform" novalidate>
+    <div><label for="n">आपका नाम</label><input id="n" autocomplete="name"><div class="err" data-for="n"></div></div>
+    <div><label for="e">ईमेल</label><input id="e" type="email" autocomplete="email"><div class="err" data-for="e"></div></div>
+    <div><label for="t">विषय</label><select id="t"><option>खबर भेजें</option><option>विज्ञापन</option><option>सुझाव / शिकायत</option><option>अन्य</option></select></div>
+    <div><label for="m">संदेश</label><textarea id="m"></textarea><div class="err" data-for="m"></div></div>
+    <button class="btn" type="submit">संदेश भेजें</button><div id="sent" class="ok" hidden></div>
+   </form>
+   <div class="addr" id="address"><h3>पता</h3>
+    <p><b>अकोला हमदर्द कार्यालय</b><br>गांधी रोड, टावर चौक के पास,<br>अकोला, महाराष्ट्र – 444001</p>
+    <p>📞 <a href="tel:+910000000000">+91 00000 00000</a></p>
+    <p>✉ <a href="mailto:news@akolahamdard.example">news@akolahamdard.example</a></p>
+    <p>🕘 सोमवार – शनिवार: सुबह 9:00 से रात 8:00</p>
+    <p style="font-size:14px;opacity:.85">नोट: पता, फ़ोन और ईमेल नमूना जानकारी हैं। अपनी असली जानकारी से बदलें।</p></div>
+  </div>
+ </div></section>
+</main>
+<div id="ftr"></div>
+<script src="app.js"></script>
+<script>
+chrome('home');
+const $=s=>document.querySelector(s);
+let cur=new URLSearchParams(location.search).get('cat')||'all';
+if(cur!=='all'&&!CATS[cur])cur='all';
+function draw(){
+ $('#tabs').innerHTML=[['all','सभी'],...Object.entries(CATS)].map(([k,v])=>`<button class="${k===cur?'on':''}" data-k="${k}" role="tab" aria-selected="${k===cur}">${v}</button>`).join('');
+ const l=NEWS.filter(n=>cur==='all'||n.cat===cur);
+ $('#grid').innerHTML=l.length?l.map(card).join(''):'<p>इस श्रेणी में अभी कोई खबर नहीं है।</p>';
+}
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(b){cur=b.dataset.k;draw()}};
+draw();
+$('#teamgrid').innerHTML=[['राजेश देशमुख','प्रधान संपादक'],['सुनीता पाटील','समाचार संपादक'],['अमित जाधव','वरिष्ठ संवाददाता'],['प्रिया कुलकर्णी','डिजिटल प्रमुख']].map(([n,r])=>`<div class="person"><div class="av">${n[0]}</div><h3>${n}</h3><p>${r}</p></div>`).join('');
+$('#cform').onsubmit=e=>{e.preventDefault();let ok=true;
+ [['n',v=>v.length<2,'कृपया अपना नाम लिखें।'],['e',v=>!/^\S+@\S+\.\S+$/.test(v),'कृपया सही ईमेल पता लिखें।'],['m',v=>v.length<10,'संदेश कम से कम 10 अक्षर का होना चाहिए।']].forEach(([id,bad,msg])=>{const b=bad($('#'+id).value.trim());document.querySelector(`[data-for=${id}]`).textContent=b?msg:'';if(b)ok=false});
+ if(!ok)return;const s=$('#sent');s.hidden=false;s.textContent='धन्यवाद '+$('#n').value.trim()+'! आपका संदेश मिल गया है। हम जल्द ही संपर्क करेंगे।';e.target.reset()};
+</script>
+</body>
+</html>

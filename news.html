@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ताज़ा खबर | अकोला हमदर्द</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&family=Yatra+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="hdr"></div>
+<main class="wrap">
+ <div class="layout">
+  <article>
+   <div class="crumb"><a href="index.html">मुख्यपृष्ठ</a> › <a id="ccat" href="index.html#news"></a></div>
+   <span class="tag" id="tag" style="margin-top:8px"></span>
+   <h1 id="title"></h1>
+   <p class="sub" id="subtitle"></p>
+   <div class="byline">
+    <span><span class="av" id="av"></span>रिपोर्टर: <b id="rep"></b></span>
+    <span>📅 <span id="dt"></span></span><span>🕘 <span id="tm"></span></span>
+   </div>
+   <figure><img id="img" alt=""><figcaption id="cap"></figcaption></figure>
+   <div class="body" id="body"></div>
+   <div class="share">
+    <button class="btn" id="wa">WhatsApp पर भेजें</button>
+    <button class="btn ghost" id="copy">लिंक कॉपी करें</button>
+    <button class="btn ghost" id="print">प्रिंट करें</button>
+   </div>
+  </article>
+  <aside>
+   <div class="bx"><h2>अभी का समय</h2><p style="font:400 30px var(--brand);color:var(--red);margin:.3em 0 0" id="clock"></p><div class="meta" id="cdate"></div></div>
+   <div class="bx"><h2>संपर्क</h2><p style="margin:.5em 0;font-size:16px">खबर भेजें: news@akolahamdard.example<br>फ़ोन: +91 00000 00000</p></div>
+  </aside>
+ </div>
+ <section class="more" style="padding-top:20px">
+  <div class="sh"><h2>पिछली खबरें</h2></div>
+  <div class="grid" id="prev"></div>
+ </section>
+</main>
+<div id="ftr"></div>
+<script src="app.js"></script>
+<script>
+chrome('news');
+const $=s=>document.querySelector(s);
+const id=new URLSearchParams(location.search).get('id');
+const n=NEWS.find(x=>x.id===id)||NEWS[0];
+$('#ccat').textContent=CATS[n.cat];$('#tag').textContent=CATS[n.cat];
+$('#title').textContent=n.title;$('#subtitle').textContent=n.subtitle||'';$('#subtitle').hidden=!n.subtitle;
+$('#rep').textContent=n.rep;$('#av').textContent=n.rep[0];
+$('#dt').textContent=fd(n.dt);$('#tm').textContent=ft(n.dt);
+$('#img').src=n.img;$('#img').alt=n.title;$('#cap').textContent=n.cap||'';
+n.body.split(/\n\s*\n/).forEach(t=>{const p=document.createElement('p');p.textContent=t.trim();$('#body').append(p)});
+document.title=n.title+' | अकोला हमदर्द';
+$('#prev').innerHTML=NEWS.filter(x=>x.id!==n.id).slice(0,4).map(card).join('');
+const tick=()=>{const d=new Date();$('#clock').textContent=d.toLocaleTimeString('hi-IN');$('#cdate').textContent=fd(d)};
+tick();setInterval(tick,1000);
+$('#wa').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(n.title+' '+location.href),'_blank','noopener');
+$('#copy').onclick=async()=>{const b=$('#copy');try{await navigator.clipboard.writeText(location.href);b.textContent='कॉपी हो गया'}catch(e){b.textContent='कॉपी नहीं हुआ'}setTimeout(()=>b.textContent='लिंक कॉपी करें',2000)};
+$('#print').onclick=()=>window.print();
+</script>
+</body>
+</html>
