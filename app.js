@@ -27,7 +27,7 @@ const card=n=>`<a class="card" href="news.html?id=${n.id}"><img src="${n.img}" a
 function chrome(active){
  document.getElementById('hdr').innerHTML=`<div class="top"><div class="wrap"><span id="today"></span><span>news@akolahamdard.example</span></div></div>
  <header class="site"><div class="wrap"><div class="bar">
-  <img src="akolalogo.jpg" alt="akolaHamdard" label="अकोला हमदर्द"/>
+  <img src="/akolalogo.jpg" alt="akolaHamdard" label="अकोला हमदर्द"/>
   <button class="btn" id="menu" aria-expanded="false" aria-controls="nav">मेनू</button></div>
   <nav id="nav" aria-label="मुख्य मेनू"><ul>
    <li><a href="index.html" class="${active==='home'?'on':''}">मुख्यपृष्ठ</a></li>
