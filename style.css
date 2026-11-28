@@ -27,7 +27,7 @@ nav a:hover,nav a.on{background:var(--red);color:var(--yellow2)}
 @media (max-width:860px){#menu{display:inline-block}
  nav{position:absolute;left:0;right:0;top:100%;background:var(--yellow);border-bottom:5px solid var(--red);display:none}
  nav.open{display:block}nav ul{flex-direction:column;padding:8px 18px 14px}header.site .wrap{position:relative}}
-.ticker{background:var(--red);color:#fff;display:flex;overflow:hidden}
+.ticker{background:#1e0306;color:#fff;display:flex;overflow:hidden}
 .ticker strong{background:var(--yellow);color:var(--red2);padding:7px 16px;white-space:nowrap;z-index:1}
 .ticker div{flex:1;overflow:hidden}
 .ticker p{margin:0;padding:7px 0 7px 100%;white-space:nowrap;display:inline-block;animation:mq 50s linear infinite}
