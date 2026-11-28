@@ -14,7 +14,7 @@
 <main>
  <div class="hero"><div class="wrap">
   <h1>अकोला हमदर्द</h1>
-  <p>अकोला और आसपास के जिलों की सच्ची, निष्पक्ष और समय पर खबरें, सीधे आपके मोबाइल पर।</p>
+  <p>अकोला ज़िल्हा शहर इसके सभी तालुके गए ग्रामीण और आसपास के जिलों की सच्ची, निष्पक्ष और समय पर खबरें, सीधे आपके मोबाइल पर।</p>
   <a class="btn alt" href="#news">ताज़ा खबरें पढ़ें</a> <a class="btn" style="background:transparent;border:2px solid var(--yellow2)" href="#contact">खबर भेजें</a>
  </div></div>
 
@@ -57,11 +57,11 @@
     <button class="btn" type="submit">संदेश भेजें</button><div id="sent" class="ok" hidden></div>
    </form>
    <div class="addr" id="address"><h3>पता</h3>
-    <p><b>अकोला हमदर्द कार्यालय</b><br>गांधी रोड, टावर चौक के पास,<br>अकोला, महाराष्ट्र – 444001</p>
-    <p>📞 <a href="tel:+910000000000">+91 00000 00000</a></p>
-    <p>✉ <a href="mailto:news@akolahamdard.example">news@akolahamdard.example</a></p>
-    <p>🕘 सोमवार – शनिवार: सुबह 9:00 से रात 8:00</p>
-    <p style="font-size:14px;opacity:.85">नोट: पता, फ़ोन और ईमेल नमूना जानकारी हैं। अपनी असली जानकारी से बदलें।</p></div>
+    <p><b>अकोला हमदर्द कार्यालय</b><br>हमदर्द विल्ला, अकोला,<br>अकोला, महाराष्ट्र – 444001</p>
+    <p>📞 <a href="tel:+919850469377">+91 98504 69377</a></p>
+    <p>✉ <a href="mailto:newsakolahamdard@gmail.com">newsakolahamdard@gmail.com</a></p>
+    <p>🕘 जनता के लिए हर समय उपलब्ध </p>
+    </div>
   </div>
  </div></section>
 </main>
@@ -79,7 +79,7 @@ function draw(){
 }
 $('#tabs').onclick=e=>{const b=e.target.closest('button');if(b){cur=b.dataset.k;draw()}};
 draw();
-$('#teamgrid').innerHTML=[['राजेश देशमुख','प्रधान संपादक'],['सुनीता पाटील','समाचार संपादक'],['अमित जाधव','वरिष्ठ संवाददाता'],['प्रिया कुलकर्णी','डिजिटल प्रमुख']].map(([n,r])=>`<div class="person"><div class="av">${n[0]}</div><h3>${n}</h3><p>${r}</p></div>`).join('');
+$('#teamgrid').innerHTML=[['श्री नासिर हुसैन', ',प्मुख्य संपादक'],['श्री नाज़िम शेख','समाचार संपादक'],['सानिया सरवत','संवाददाता'],['अमीनुद्दीन','डिजिटल प्रमुख संवाददाता']].map(([n,r])=>`<div class="person"><div class="av">${n[0]}</div><h3>${n}</h3><p>${r}</p></div>`).join('');
 $('#cform').onsubmit=e=>{e.preventDefault();let ok=true;
  [['n',v=>v.length<2,'कृपया अपना नाम लिखें।'],['e',v=>!/^\S+@\S+\.\S+$/.test(v),'कृपया सही ईमेल पता लिखें।'],['m',v=>v.length<10,'संदेश कम से कम 10 अक्षर का होना चाहिए।']].forEach(([id,bad,msg])=>{const b=bad($('#'+id).value.trim());document.querySelector(`[data-for=${id}]`).textContent=b?msg:'';if(b)ok=false});
  if(!ok)return;const s=$('#sent');s.hidden=false;s.textContent='धन्यवाद '+$('#n').value.trim()+'! आपका संदेश मिल गया है। हम जल्द ही संपर्क करेंगे।';e.target.reset()};
