@@ -25,115 +25,110 @@
 </head>
 <body>
 <header class="site"><div class="wrap"><div class="bar">
- <a class="logo" href="index.html"><b>अ</b><span>अकोला हमदर्द<small>एडमिन डैशबोर्ड</small></span></a>
- <a class="btn alt" href="index.html">साइट देखें</a></div></div></header>
-
+ <a class="logo" href="index.html"><b>ह</b><span>अकोला हमदर्द<small>एडमिन डैशबोर्ड</small></span></a>
+ <div class="row" style="flex:none;min-width:0"><button class="btn ghost" id="out" hidden>लॉग आउट</button><a class="btn alt" href="index.html" style="min-width:0">साइट देखें</a></div></div></div></header>
 <main class="wrap">
+<div class="pn" id="cfg" hidden style="margin:26px 0"><h2>पहले सेटअप करें</h2><p><code>config.js</code> में अपना Supabase URL और anon key डालें। पूरा तरीका <code>SETUP.md</code> में है।</p></div>
+<div class="pn" id="login" hidden style="max-width:420px;margin:40px auto">
+ <h2>एडमिन लॉगिन</h2>
+ <form id="lf"><div><label for="em">ईमेल</label><input id="em" type="email" autocomplete="username"></div>
+ <div><label for="pw">पासवर्ड</label><input id="pw" type="password" autocomplete="current-password"></div>
+ <div class="err" id="lerr"></div><button class="btn" type="submit">लॉगिन</button></form></div>
+
+<div id="app" hidden>
 <div class="dash">
- <div>
-  <div class="pn">
-   <h2 id="ftitle">नई पोस्ट जोड़ें</h2>
-   <form id="f" novalidate>
-    <div class="row">
-     <div><label for="cat">श्रेणी</label><select id="cat"></select></div>
-     <div><label for="rep">रिपोर्टर का नाम</label><input id="rep" autocomplete="off"><div class="err" data-for="rep"></div></div>
-    </div>
-    <div><label for="title">मुख्य शीर्षक</label><input id="title"><div class="err" data-for="title"></div></div>
-    <div><label for="sub">उप-शीर्षक</label><input id="sub"></div>
-    <div><label for="img">मुख्य फ़ोटो</label><input id="img" type="file" accept="image/*"></div>
-    <!--<div><label for="cap">फ़ोटो का कैप्शन</label><input id="cap"></div>-->
-    <div><label for="body">खबर का विवरण (नए पैराग्राफ़ के लिए खाली पंक्ति छोड़ें)</label><textarea id="body" style="min-height:200px"></textarea><div class="err" data-for="body"></div></div>
-    <label id="nowl" hidden><input type="checkbox" id="now" style="width:auto"> तारीख-समय अभी का कर दें</label>
-    <div class="row"><button class="btn" type="submit" id="save">पोस्ट सहेजें</button><button class="btn ghost" type="button" id="reset">साफ़ करें</button></div>
-    <div class="meta">तारीख और समय सहेजते ही अपने आप दर्ज होगा।</div>
-   </form>
-  </div>
+ <div class="pn">
+  <h2 id="ftitle">नई पोस्ट जोड़ें</h2>
+  <form id="f" novalidate>
+   <div class="row"><div><label for="cat">श्रेणी</label><select id="cat"></select></div>
+   <div><label for="rep">रिपोर्टर का नाम</label><input id="rep" autocomplete="off"><div class="err" data-for="rep"></div></div></div>
+   <div><label for="title">मुख्य शीर्षक</label><input id="title"><div class="err" data-for="title"></div></div>
+   <div><label for="sub">उप-शीर्षक</label><input id="sub"></div>
+   <div><label for="img">मुख्य फ़ोटो</label><input id="img" type="file" accept="image/*"></div>
+   <div><label for="iurl">या फ़ोटो का URL (GitHub/साइट से)</label><input id="iurl" placeholder="images/khabar1.jpg  या  https://..."><div class="err" data-for="iurl"></div></div>
+   <div><label for="cap">फ़ोटो का कैप्शन</label><input id="cap"></div>
+   <div><label for="body">खबर का विवरण (नए पैराग्राफ़ के लिए खाली पंक्ति छोड़ें)</label><textarea id="body" style="min-height:200px"></textarea><div class="err" data-for="body"></div></div>
+   <label><input type="checkbox" id="pub" checked style="width:auto"> तुरंत सार्वजनिक प्रकाशित करें</label>
+   <label id="nowl" hidden><input type="checkbox" id="now" style="width:auto"> तारीख-समय अभी का कर दें</label>
+   <div class="row"><button class="btn" type="submit" id="save">प्रकाशित करें</button><button class="btn ghost" type="button" id="reset">साफ़ करें</button></div>
+   <div class="meta">तारीख और समय सर्वर से अपने आप दर्ज होता है।</div>
+  </form>
  </div>
- <div class="pn pv">
-  <h2>लाइव प्रीव्यू (खबर पेज जैसा)</h2>
-  <article>
-   <span class="tag" id="pt"></span>
-   <h1 id="ph1">शीर्षक यहाँ दिखेगा</h1>
-   <p class="sub" id="ps" hidden></p>
-   <div class="byline"><span><span class="av" id="pav">ह</span>रिपोर्टर: <b id="pr">—</b></span><span>📅 <span id="pd"></span></span><span>🕘 <span id="ptm"></span></span></div>
-   <figure><img id="pi" alt=""><figcaption id="pc"></figcaption></figure>
-   <div class="body" id="pb"></div>
-  </article>
- </div>
+ <div class="pn pv"><h2>लाइव प्रीव्यू (खबर पेज जैसा)</h2>
+  <article><span class="tag" id="pt"></span><h1 id="ph1">शीर्षक यहाँ दिखेगा</h1><p class="sub" id="ps" hidden></p>
+  <div class="byline"><span><span class="av" id="pav">ह</span>रिपोर्टर: <b id="pr">—</b></span><span>📅 <span id="pd"></span></span><span>🕘 <span id="ptm"></span></span></div>
+  <figure><img id="pi" alt=""><figcaption id="pc"></figcaption></figure><div class="body" id="pb"></div></article></div>
 </div>
-
-<div class="pn" style="margin-bottom:24px">
- <h2>सभी पोस्ट (<span id="cnt">0</span>)</h2>
- <div id="list"></div>
-</div>
-
-<div class="pn" style="margin-bottom:50px">
- <h2>साइट पर पोस्ट कैसे डालें</h2>
- <div class="note"><p style="margin:0 0 .5em">अभी पोस्ट सिर्फ़ <b>आपके इस ब्राउज़र</b> में सहेजी जाती हैं। दूसरे पाठकों को दिखाने के लिए:</p>
- <ol style="margin:0;padding-left:20px"><li>नीचे "posts.json डाउनलोड करें" दबाएँ।</li><li>GitHub में अपने repo पर जाएँ → <b>Add file → Upload files</b> → यही <code>posts.json</code> डालें (पुरानी फ़ाइल बदल जाएगी) → <b>Commit</b>।</li><li>Vercel 1 मिनट में साइट अपने आप अपडेट कर देगा।</li></ol></div>
- <div class="row" style="margin-top:14px"><button class="btn" id="dl">posts.json डाउनलोड करें</button><label class="btn ghost" style="text-align:center;margin:0;cursor:pointer">posts.json आयात करें<input type="file" id="imp" accept="application/json" hidden></label></div>
+<div class="pn" style="margin-bottom:50px"><h2>सभी पोस्ट (<span id="cnt">0</span>)</h2><div id="list"></div></div>
 </div>
 </main>
 <div id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
 <script src="app.js"></script>
 <script>
-const $=s=>document.querySelector(s),K='ah_posts';
-let posts=[],editId=null,imgData='',keepImg='',keepDt=null;
-const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2500)};
-function persist(){try{localStorage.setItem(K,JSON.stringify(posts));return true}catch(e){toast('ब्राउज़र की जगह भर गई। पुरानी पोस्ट हटाएँ या JSON डाउनलोड करें।');return false}}
+const $=s=>document.querySelector(s),C=window.AH_CONFIG||{};
+let sb,posts=[],editId=null,imgBlob=null,imgPrev='',keepImg='',keepDt=null,loaded=false;
+const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2800)};
 $('#cat').innerHTML=Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
 try{$('#rep').value=localStorage.getItem('ah_rep')||''}catch(e){}
-async function init(){
- let raw=null;try{raw=localStorage.getItem(K)}catch(e){}
- if(raw){try{posts=JSON.parse(raw)}catch(e){posts=[]}}
- else{try{const r=await fetch('posts.json',{cache:'no-store'});if(r.ok)posts=await r.json()}catch(e){}}
- if(!Array.isArray(posts))posts=[];
- list();preview();
-}
+if(!C.url||C.url.includes('YOUR')||!window.supabase){$('#cfg').hidden=false}
+else{sb=supabase.createClient(C.url,C.key);
+ sb.auth.getSession().then(({data})=>who(data.session));
+ sb.auth.onAuthStateChange((_e,s)=>who(s))}
+function who(s){$('#login').hidden=!!s;$('#app').hidden=!s;$('#out').hidden=!s;if(s&&!loaded){loaded=true;list();preview()}}
+$('#lf').onsubmit=async e=>{e.preventDefault();$('#lerr').textContent='';
+ const {error}=await sb.auth.signInWithPassword({email:$('#em').value.trim(),password:$('#pw').value});
+ if(error)$('#lerr').textContent='ईमेल या पासवर्ड सही नहीं है।'};
+$('#out').onclick=()=>{loaded=false;sb.auth.signOut()};
 function preview(){
  const c=$('#cat').value,t=$('#title').value.trim(),s=$('#sub').value.trim(),r=$('#rep').value.trim();
  const dt=(editId&&keepDt&&!$('#now').checked)?keepDt:new Date().toISOString();
- $('#pt').textContent=CATS[c];$('#ph1').textContent=t||'शीर्षक यहाँ दिखेगा';
- $('#ps').textContent=s;$('#ps').hidden=!s;$('#pr').textContent=r||'—';$('#pav').textContent=(r||'ह')[0];
- $('#pd').textContent=fd(dt);$('#ptm').textContent=ft(dt);
- $('#pi').src=imgData||keepImg||ph(CATS[c]);$('#pc').textContent=$('#cap').value;
+ $('#pt').textContent=CATS[c];$('#ph1').textContent=t||'शीर्षक यहाँ दिखेगा';$('#ps').textContent=s;$('#ps').hidden=!s;
+ $('#pr').textContent=r||'—';$('#pav').textContent=(r||'ह')[0];$('#pd').textContent=fd(dt);$('#ptm').textContent=ft(dt);
+ $('#pi').src=imgPrev||$('#iurl').value.trim()||keepImg||ph(CATS[c]);$('#pc').textContent=$('#cap').value;
  $('#pb').innerHTML='';($('#body').value.trim()||'खबर का विवरण यहाँ दिखेगा…').split(/\n\s*\n/).forEach(x=>{const p=document.createElement('p');p.textContent=x.trim();$('#pb').append(p)});
 }
-['cat','title','sub','rep','cap','body','now'].forEach(i=>$('#'+i).addEventListener('input',preview));
-setInterval(()=>{if(!editId||$('#now').checked)preview()},30000);
-$('#img').onchange=e=>{const f=e.target.files[0];if(!f)return;const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,900/im.width),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);imgData=c.toDataURL('image/jpeg',.72);preview()};im.src=fr.result};fr.readAsDataURL(f)};
-function clearForm(){editId=null;imgData='';keepImg='';keepDt=null;$('#f').reset();try{$('#rep').value=localStorage.getItem('ah_rep')||''}catch(e){}$('#ftitle').textContent='नई पोस्ट जोड़ें';$('#save').textContent='पोस्ट सहेजें';$('#nowl').hidden=true;preview()}
+['cat','title','sub','rep','cap','body','now','iurl'].forEach(i=>$('#'+i).addEventListener('input',preview));
+$('#img').onchange=e=>{const f=e.target.files[0];if(!f)return;const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1200/im.width),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(b=>{imgBlob=b;imgPrev=URL.createObjectURL(b);preview()},'image/jpeg',.8)};im.src=fr.result};fr.readAsDataURL(f)};
+function clearForm(){editId=null;imgBlob=null;imgPrev='';keepImg='';keepDt=null;$('#f').reset();$('#pub').checked=true;try{$('#rep').value=localStorage.getItem('ah_rep')||''}catch(e){}$('#ftitle').textContent='नई पोस्ट जोड़ें';$('#save').textContent='प्रकाशित करें';$('#nowl').hidden=true;preview()}
 $('#reset').onclick=clearForm;
-$('#f').onsubmit=e=>{
+$('#f').onsubmit=async e=>{
  e.preventDefault();let ok=true;
  [['title',3,'कृपया मुख्य शीर्षक लिखें।'],['rep',2,'रिपोर्टर का नाम ज़रूरी है।'],['body',20,'विवरण कम से कम 20 अक्षर का होना चाहिए।']].forEach(([i,m,msg])=>{const b=$('#'+i).value.trim().length<m;document.querySelector(`[data-for=${i}]`).textContent=b?msg:'';if(b)ok=false});
  if(!ok)return;
- const dt=(editId&&keepDt&&!$('#now').checked)?keepDt:new Date().toISOString();
- const o={id:editId||'p'+Date.now(),cat:$('#cat').value,title:$('#title').value.trim(),subtitle:$('#sub').value.trim(),rep:$('#rep').value.trim(),cap:$('#cap').value.trim(),body:$('#body').value.trim(),img:imgData||keepImg||'',dt};
- const old=JSON.stringify(posts),i=posts.findIndex(p=>p.id===o.id);
- if(i>=0)posts[i]=o;else posts.unshift(o);
- posts.sort((a,b)=>new Date(b.dt)-new Date(a.dt));
- if(!persist()){posts=JSON.parse(old);return}
- try{localStorage.setItem('ah_rep',o.rep)}catch(e){}
- toast(i>=0?'पोस्ट अपडेट हो गई':'नई पोस्ट सहेज ली गई');clearForm();list();
+ const btn=$('#save');btn.disabled=true;btn.textContent='सहेज रहे हैं…';
+ try{
+  let img=keepImg;const iu=$('#iurl').value.trim();
+  if(iu&&!/^(https:\/\/|images\/)/.test(iu)){document.querySelector('[data-for=iurl]').textContent='URL https:// या images/ से शुरू होना चाहिए।';throw new Error('फ़ोटो का URL सही नहीं है')}
+  if(!imgBlob&&iu)img=iu;
+  if(imgBlob){const path=Date.now()+'.jpg';const u=await sb.storage.from('news-images').upload(path,imgBlob,{contentType:'image/jpeg'});if(u.error)throw u.error;img=sb.storage.from('news-images').getPublicUrl(path).data.publicUrl}
+  const row={cat:$('#cat').value,title:$('#title').value.trim(),subtitle:$('#sub').value.trim(),rep:$('#rep').value.trim(),cap:$('#cap').value.trim(),body:$('#body').value.trim(),img,published:$('#pub').checked};
+  let r;
+  if(editId){if($('#now').checked)row.dt=new Date().toISOString();r=await sb.from('posts').update(row).eq('id',editId)}
+  else r=await sb.from('posts').insert(row);
+  if(r.error)throw r.error;
+  try{localStorage.setItem('ah_rep',row.rep)}catch(x){}
+  toast(row.published?'पोस्ट सार्वजनिक रूप से प्रकाशित हो गई':'पोस्ट ड्राफ़्ट में सहेजी गई');
+  clearForm();await list();
+ }catch(err){toast('त्रुटि: '+(err.message||'सहेज नहीं सका'))}
+ finally{btn.disabled=false;btn.textContent=editId?'बदलाव सहेजें':'प्रकाशित करें'}
 };
-function list(){
- $('#cnt').textContent=posts.length;
- const L=$('#list');
- if(!posts.length){L.innerHTML='<p class="meta">अभी कोई पोस्ट नहीं है। ऊपर के फ़ॉर्म से पहली पोस्ट जोड़ें।</p>';return}
- L.innerHTML=posts.map(p=>`<div class="pr"><img src="${p.img||ph(CATS[p.cat])}" alt=""><div><b>${esc(p.title)}</b><span class="meta">${CATS[p.cat]||''} · ${esc(p.rep)} · ${fd(p.dt)}, ${ft(p.dt)}</span></div><a class="btn ghost" href="news.html?id=${encodeURIComponent(p.id)}" target="_blank" rel="noopener">देखें</a><button class="btn" data-e="${esc(p.id)}">संपादित</button><button class="btn alt" data-d="${esc(p.id)}">हटाएँ</button></div>`).join('');
+async function list(){
+ const {data,error}=await sb.from('posts').select('*').order('dt',{ascending:false});
+ if(error){toast('सूची लोड नहीं हुई: '+error.message);return}
+ posts=data||[];$('#cnt').textContent=posts.length;
+ $('#list').innerHTML=posts.length?posts.map(p=>`<div class="pr"><img src="${esc(p.img||ph(CATS[p.cat]))}" alt=""><div><b>${esc(p.title)}${p.published?'':' (ड्राफ़्ट)'}</b><span class="meta">${CATS[p.cat]||''} · ${esc(p.rep)} · ${fd(p.dt)}, ${ft(p.dt)}</span></div><a class="btn ghost" href="news.html?id=${encodeURIComponent(p.id)}" target="_blank" rel="noopener">देखें</a><button class="btn" data-e="${esc(p.id)}">संपादित</button><button class="btn ghost" data-t="${esc(p.id)}">${p.published?'छिपाएँ':'प्रकाशित करें'}</button><button class="btn alt" data-d="${esc(p.id)}">हटाएँ</button></div>`).join(''):'<p class="meta">अभी कोई पोस्ट नहीं है। ऊपर से पहली पोस्ट जोड़ें।</p>';
 }
-$('#list').onclick=e=>{
+$('#list').onclick=async e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.e){const p=posts.find(x=>x.id===b.dataset.e);if(!p)return;
-  editId=p.id;keepImg=p.img||'';imgData='';keepDt=p.dt;
-  $('#cat').value=p.cat;$('#title').value=p.title;$('#sub').value=p.subtitle||'';$('#rep').value=p.rep;$('#cap').value=p.cap||'';$('#body').value=p.body;
+  editId=p.id;keepImg=p.img||'';imgBlob=null;imgPrev='';keepDt=p.dt;
+  $('#cat').value=p.cat;$('#title').value=p.title;$('#sub').value=p.subtitle||'';$('#rep').value=p.rep;$('#cap').value=p.cap||'';$('#body').value=p.body;$('#pub').checked=p.published;
   $('#ftitle').textContent='पोस्ट संपादित करें';$('#save').textContent='बदलाव सहेजें';$('#nowl').hidden=false;$('#now').checked=false;preview();scrollTo({top:0,behavior:'smooth'})}
- if(b.dataset.d&&confirm('क्या आप यह पोस्ट हटाना चाहते हैं?')){const old=posts;posts=posts.filter(x=>x.id!==b.dataset.d);if(!persist()){posts=old;return}if(editId===b.dataset.d)clearForm();list();toast('पोस्ट हटा दी गई')}
+ if(b.dataset.t){const p=posts.find(x=>x.id===b.dataset.t);const r=await sb.from('posts').update({published:!p.published}).eq('id',p.id);toast(r.error?'त्रुटि: '+r.error.message:(p.published?'पोस्ट छिपा दी गई':'पोस्ट प्रकाशित हो गई'));list()}
+ if(b.dataset.d&&confirm('क्या आप यह पोस्ट हमेशा के लिए हटाना चाहते हैं?')){const r=await sb.from('posts').delete().eq('id',b.dataset.d);if(r.error){toast('त्रुटि: '+r.error.message);return}if(editId===b.dataset.d)clearForm();toast('पोस्ट हटा दी गई');list()}
 };
-$('#dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(posts,null,1)],{type:'application/json'}));a.download='posts.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
-$('#imp').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d))throw 0;const old=posts;posts=d.filter(p=>p&&p.id&&p.title);if(!persist()){posts=old;return}list();toast(posts.length+' पोस्ट आयात हुईं')}catch(x){toast('यह सही posts.json फ़ाइल नहीं है')}};r.readAsText(f);e.target.value=''};
-init();
 </script>
 </body>
 </html>

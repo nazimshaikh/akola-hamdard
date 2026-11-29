@@ -16,28 +16,30 @@ let NEWS=SAMPLE;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* खबरें: एडमिन के ब्राउज़र में लोकल सूची, वरना posts.json, वरना नमूना */
 async function loadNews(){
- let list=null;
- try{const l=localStorage.getItem('ah_posts');if(l)list=JSON.parse(l)}catch(e){}
+ let list=null,live=false;const C=window.AH_CONFIG||{};
+ if(C.url&&C.key&&!C.url.includes('YOUR')){
+  try{const r=await fetch(C.url+'/rest/v1/posts?select=*&published=eq.true&order=dt.desc&limit=100',{headers:{apikey:C.key,Authorization:'Bearer '+C.key}});if(r.ok){list=await r.json();live=true}}catch(e){}
+ }
  if(!list){try{const r=await fetch('posts.json',{cache:'no-store'});if(r.ok)list=await r.json()}catch(e){}}
- if(Array.isArray(list)&&list.length){NEWS=list.filter(p=>p&&p.id&&p.title).map(p=>({...p,id:String(p.id).replace(/[^\w-]/g,''),cat:CATS[p.cat]?p.cat:'local',img:p.img||ph(CATS[p.cat]||'अकोला हमदर्द')})).sort((x,y)=>new Date(y.dt)-new Date(x.dt))}
+ if(Array.isArray(list)&&(list.length||live)){NEWS=list.filter(p=>p&&p.id&&p.title).map(p=>({...p,id:String(p.id).replace(/[^\w-]/g,''),cat:CATS[p.cat]?p.cat:'local',img:p.img||ph(CATS[p.cat]||'अकोला हमदर्द')})).sort((x,y)=>new Date(y.dt)-new Date(x.dt))}
  return NEWS}
 const fd=i=>new Date(i).toLocaleDateString('hi-IN',{day:'numeric',month:'long',year:'numeric'});
 const ft=i=>new Date(i).toLocaleTimeString('hi-IN',{hour:'2-digit',minute:'2-digit',hour12:true});
-const card=n=>`<a class="card" href="news.html?id=${n.id}"><img src="${n.img}" alt="" loading="lazy"><div class="in"><span class="tag">${CATS[n.cat]}</span><h3>${esc(n.title)}</h3><div class="meta">${fd(n.dt)}, ${ft(n.dt)}</div></div></a>`;
+const card=n=>`<a class="card" href="news.html?id=${n.id}"><img src="${esc(n.img)}" alt="" loading="lazy"><div class="in"><span class="tag">${CATS[n.cat]}</span><h3>${esc(n.title)}</h3><div class="meta">${fd(n.dt)}, ${ft(n.dt)}</div></div></a>`;
 function chrome(active){
- document.getElementById('hdr').innerHTML=`<div class="top"><div class="wrap"><span id="today"></span><span>akolahamdardnews@gmail.com</span></div></div>
+ document.getElementById('hdr').innerHTML=`<div class="top"><div class="wrap"><span id="today"></span><span>news@akolahamdard.example</span></div></div>
  <header class="site"><div class="wrap"><div class="bar">
-  <img src="/akola-logo.jpg" alt="akolaHamdard" label="अकोला हमदर्द"/>
+  <a class="logo" href="index.html" aria-label="अकोला हमदर्द"><b>ह</b><span>अकोला हमदर्द<small>जनता की आवाज़, जनता के साथ</small></span></a>
   <button class="btn" id="menu" aria-expanded="false" aria-controls="nav">मेनू</button></div>
   <nav id="nav" aria-label="मुख्य मेनू"><ul>
    <li><a href="index.html" class="${active==='home'?'on':''}">मुख्यपृष्ठ</a></li>
-   <li><a href="index.html#news">ताज़ा खबरें</a></li><li><a href="index.html#about">हमारे बारे में</a></li>
+   <li><a href="latest.html" class="${active==='latest'?'on':''}">सभी खबरें</a></li><li><a href="index.html#about">हमारे बारे में</a></li>
    <li><a href="index.html#vision">विज़न-मिशन</a></li><li><a href="index.html#team">टीम</a></li>
    <li><a href="index.html#contact">संपर्क</a></li><li><a href="news.html" class="${active==='news'?'on':''}">समाचार पेज</a></li></ul></nav></div></header>
  <div class="ticker"><strong>ताज़ा खबर</strong><div><p>${NEWS.slice(0,6).map(n=>esc(n.title)).join('   ◆   ')}</p></div></div>`;
  document.getElementById('ftr').innerHTML=`<footer class="site"><div class="wrap"><div class="fg">
   <div><h3>अकोला हमदर्द</h3><p>अकोला की खबरें, अकोला की ज़ुबानी। सच, निष्पक्षता और जनसेवा हमारी पहचान है।</p></div>
-  <div><h3>श्रेणियाँ</h3><ul>${Object.entries(CATS).map(([k,v])=>`<li><a href="index.html?cat=${k}#news">${v}</a></li>`).join('')}</ul></div>
+  <div><h3>श्रेणियाँ</h3><ul>${Object.entries(CATS).map(([k,v])=>`<li><a href="latest.html?cat=${k}">${v}</a></li>`).join('')}</ul></div>
   <div><h3>जल्दी जाएँ</h3><ul><li><a href="index.html#about">हमारे बारे में</a></li><li><a href="index.html#team">टीम</a></li><li><a href="index.html#contact">संपर्क</a></li><li><a href="index.html#address">पता</a></li></ul></div>
   </div><div class="copy">© ${new Date().getFullYear()} अकोला हमदर्द। सर्वाधिकार सुरक्षित।</div></div></footer>`;
  document.getElementById('today').textContent=new Date().toLocaleDateString('hi-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});

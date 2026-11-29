@@ -31,7 +31,7 @@
   </article>
   <aside>
    <div class="bx"><h2>अभी का समय</h2><p style="font:400 30px var(--brand);color:var(--red);margin:.3em 0 0" id="clock"></p><div class="meta" id="cdate"></div></div>
-   <div class="bx"><h2>संपर्क</h2><p style="margin:.5em 0;font-size:16px">खबर भेजें: newsakolahamdard@gmail.com<br>फ़ोन: +91 9850469377 / 8421068392</p></div>
+   <div class="bx"><h2>संपर्क</h2><p style="margin:.5em 0;font-size:16px">खबर भेजें: news@akolahamdard.example<br>फ़ोन: +91 00000 00000</p></div>
   </aside>
  </div>
  <section class="more" style="padding-top:20px">
@@ -40,12 +40,14 @@
  </section>
 </main>
 <div id="ftr"></div>
+<script src="config.js"></script>
 <script src="app.js"></script>
 <script>
 loadNews().then(()=>{chrome('news');
 const $=s=>document.querySelector(s);
 const id=new URLSearchParams(location.search).get('id');
 const n=NEWS.find(x=>x.id===id)||NEWS[0];
+if(!n){document.querySelector('.layout').innerHTML='<p>अभी कोई खबर उपलब्ध नहीं है।</p>';document.querySelector('.more').hidden=true;return}
 $('#ccat').textContent=CATS[n.cat];$('#tag').textContent=CATS[n.cat];
 $('#title').textContent=n.title;$('#subtitle').textContent=n.subtitle||'';$('#subtitle').hidden=!n.subtitle;
 $('#rep').textContent=n.rep;$('#av').textContent=n.rep[0];
