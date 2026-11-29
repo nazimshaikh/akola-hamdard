@@ -50,7 +50,7 @@
    <div><label for="body">खबर का विवरण (नए पैराग्राफ़ के लिए खाली पंक्ति छोड़ें)</label><textarea id="body" style="min-height:200px"></textarea><div class="err" data-for="body"></div></div>
    <label><input type="checkbox" id="pub" checked style="width:auto"> तुरंत सार्वजनिक प्रकाशित करें</label>
    <label id="nowl" hidden><input type="checkbox" id="now" style="width:auto"> तारीख-समय अभी का कर दें</label>
-   <div class="row"><button class="btn" type="submit" id="save">प्रकाशित करें</button><button class="btn ghost" type="button" id="reset">साफ़ करें</button></div>
+   <div class="row"><button class="btn" type="submit" id="save">प्रकाशित करें</button><button class="btn ghost" type="button" id="clearbtn">साफ़ करें</button></div>
    <div class="meta">तारीख और समय सर्वर से अपने आप दर्ज होता है।</div>
   </form>
  </div>
@@ -92,7 +92,7 @@ function preview(){
 ['cat','title','sub','rep','cap','body','now','iurl'].forEach(i=>$('#'+i).addEventListener('input',preview));
 $('#img').onchange=e=>{const f=e.target.files[0];if(!f)return;const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1200/im.width),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(b=>{imgBlob=b;imgPrev=URL.createObjectURL(b);preview()},'image/jpeg',.8)};im.src=fr.result};fr.readAsDataURL(f)};
 function clearForm(){editId=null;imgBlob=null;imgPrev='';keepImg='';keepDt=null;$('#f').reset();$('#pub').checked=true;try{$('#rep').value=localStorage.getItem('ah_rep')||''}catch(e){}$('#ftitle').textContent='नई पोस्ट जोड़ें';$('#save').textContent='प्रकाशित करें';$('#nowl').hidden=true;preview()}
-$('#reset').onclick=clearForm;
+$('#clearbtn').onclick=clearForm;
 $('#f').onsubmit=async e=>{
  e.preventDefault();let ok=true;
  [['title',3,'कृपया मुख्य शीर्षक लिखें।'],['rep',2,'रिपोर्टर का नाम ज़रूरी है।'],['body',20,'विवरण कम से कम 20 अक्षर का होना चाहिए।']].forEach(([i,m,msg])=>{const b=$('#'+i).value.trim().length<m;document.querySelector(`[data-for=${i}]`).textContent=b?msg:'';if(b)ok=false});
