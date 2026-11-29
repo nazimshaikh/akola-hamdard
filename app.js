@@ -1,5 +1,5 @@
 /* अकोला हमदर्द - साझा डेटा और हेडर/फ़ुटर */
-const CATS={local:'अकोला',maha:'महाराष्ट्र',india:'देश',agri:'कृषि',sports:'खेल',edu:'शिक्षा'};
+const CATS={local:'अकोला',maha:'महाराष्ट्र',india:'देश',agri:'कृषि',sports:'खेल',edu:'शिक्षा',taq1:'पातुर',taq2:'बालापुर',taq3:'बार्सिटाकली',taq4:'अकोट',taq5:'मुर्तिजापुर',local2:'वाशिम',local3:'अमरावती'};
 const ph=(t,c)=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c||'#7a0f1a'}"/><stop offset="1" stop-color="#3f070e"/></linearGradient></defs><rect width="1280" height="720" fill="url(#g)"/><circle cx="640" cy="290" r="120" fill="#f5b800"/><text x="640" y="335" font-size="130" text-anchor="middle" fill="#7a0f1a" font-family="serif">ह</text><text x="640" y="560" font-size="54" text-anchor="middle" fill="#ffd54a" font-family="sans-serif">${t}</text></svg>`);
 const H=36e5;
 /* नमूना खबरें: असली खबरों से बदलें. ago = कितने घंटे पहले (तारीख-समय अपने आप बनता है) */
