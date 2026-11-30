@@ -17,6 +17,15 @@ dialog input,dialog textarea,dialog select{width:100%;font:inherit;padding:9px 1
 dialog textarea{min-height:140px;resize:vertical}
 dialog .chk{display:flex;gap:8px;align-items:center}dialog .chk input{width:auto}
 .erow{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.engage{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:20px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:10px;font-weight:700}
+#lk.on{background:var(--red);color:var(--yellow2)}
+#comments{margin-top:28px}#comments h2{font-size:26px;color:var(--red)}
+.cm{padding:12px 0;border-bottom:1px solid var(--line)}.cm p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.ch{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.ch .btn{padding:3px 10px;font-size:13px;margin-left:auto}
+#cf{display:grid;gap:10px;margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+#cf input,#cf textarea{width:100%;font:inherit;padding:9px 12px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+#cf textarea{min-height:100px;resize:vertical}
+@media print{.engage,#comments{display:none}}
 </style>
 </head>
 <body>
@@ -40,6 +49,23 @@ dialog .chk{display:flex;gap:8px;align-items:center}dialog .chk input{width:auto
     <button class="btn ghost" id="print">प्रिंट करें</button>
     <button class="btn alt" id="editbtn" hidden>✎ यह खबर संपादित करें</button>
    </div>
+  <div class="engage" id="engage" hidden>
+    <span id="vw">👁 0</span>
+    <button class="btn ghost" id="lk" aria-pressed="false"><span id="lki">🤍</span> पसंद करें (<span id="lkn">0</span>)</button>
+    <span>💬 <span id="cmn">0</span> टिप्पणियाँ</span>
+   </div>
+   <div id="engst" class="meta" style="color:#d3182c"></div>
+   <section id="comments" hidden>
+    <h2>टिप्पणियाँ</h2>
+    <div id="clist"></div>
+    <form id="cf" novalidate onsubmit="return false">
+     <label for="cname">आपका नाम</label><input id="cname" maxlength="60" autocomplete="name">
+     <label for="cmsg">आपकी टिप्पणी</label><textarea id="cmsg" maxlength="1000"></textarea>
+     <input id="chp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px">
+     <button class="btn" type="submit" id="csend" style="justify-self:start">टिप्पणी भेजें</button>
+     <div id="cst" role="status" style="font-weight:700;color:var(--red)"></div>
+    </form>
+   </section>
   </article>
   <aside>
    <div class="bx"><h2>अभी का समय</h2><p style="font:400 30px var(--brand);color:var(--red);margin:.3em 0 0" id="clock"></p><div class="meta" id="cdate"></div></div>
@@ -57,8 +83,8 @@ dialog .chk{display:flex;gap:8px;align-items:center}dialog .chk input{width:auto
  <div><label for="edtitle">मुख्य शीर्षक</label><input id="edtitle"></div>
  <div><label for="edsub">उप-शीर्षक</label><input id="edsub"></div>
  <div><label for="edrep">रिपोर्टर का नाम</label><input id="edrep"></div>
- <!--<div><label for="edurl">फ़ोटो का URL</label><input id="edurl" placeholder="images/khabar1.jpg या https://..."></div>
- <div><label for="edimg">या नई फ़ोटो चुनें</label><input id="edimg" type="file" accept="image/*"></div>-->
+ <!--<div><label for="edurl">फ़ोटो का URL</label><input id="edurl" placeholder="images/khabar1.jpg या https://..."></div>-->
+ <div><label for="edimg">या नई फ़ोटो चुनें</label><input id="edimg" type="file" accept="image/*"></div>
  <div><label for="edcap">फ़ोटो का कैप्शन</label><input id="edcap"></div>
  <div><label for="edbody">खबर का विवरण (बदल सकते हैं)</label><textarea id="edbody" style="min-height:200px"></textarea></div>
  <div><label for="edadd">📌 अपडेट / अतिरिक्त जानकारी जोड़ें (खबर के अंत में तारीख-समय के साथ जुड़ेगी)</label><textarea id="edadd"></textarea></div>
@@ -93,7 +119,7 @@ $('#print').onclick=()=>window.print();
 
 /* संपादक के लिए: खबर पेज पर संपादन (सिर्फ़ लॉगिन होने पर बटन दिखता है) */
 if(window.supabase&&window.AH_CONFIG&&AH_CONFIG.url&&!AH_CONFIG.url.includes('YOUR')&&/^[0-9a-f-]{36}$/.test(n.id)){
- const sb=supabase.createClient(AH_CONFIG.url,AH_CONFIG.key),ed=$('#ed');let blob=null;
+ const sb=window.AHSB=supabase.createClient(AH_CONFIG.url,AH_CONFIG.key),ed=$('#ed');let blob=null;
  sb.auth.getSession().then(({data})=>{if(data.session)$('#editbtn').hidden=false});
  $('#edcat').innerHTML=Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
  $('#editbtn').onclick=()=>{
@@ -121,6 +147,46 @@ if(window.supabase&&window.AH_CONFIG&&AH_CONFIG.url&&!AH_CONFIG.url.includes('YO
    location.reload();
   }catch(x){st.textContent='✖ '+(x.message||x);btn.disabled=false}
  };
+}
+
+/* पसंद, व्यू और टिप्पणियाँ */
+if(window.AH_CONFIG&&AH_CONFIG.url&&!AH_CONFIG.url.includes('YOUR')&&/^[0-9a-f-]{36}$/.test(n.id)){
+ const U=AH_CONFIG.url,K=AH_CONFIG.key,H={apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'};
+ const rpc=async(f,a)=>{const r=await fetch(U+'/rest/v1/rpc/'+f,{method:'POST',headers:H,body:JSON.stringify(a)});const j=await r.json().catch(()=>null);if(!r.ok)throw new Error((j&&j.message)||('त्रुटि '+r.status));return j};
+ const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+ let vid=ls('ah_vid');if(!vid){vid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():(Date.now()+'-'+Math.random().toString(36).slice(2,12));ls('ah_vid',vid)}
+ $('#engage').hidden=false;$('#comments').hidden=false;
+ let likes=n.likes||0,views=n.views||0;
+ const likedList=()=>{try{return JSON.parse(ls('ah_liked')||'[]')}catch(e){return[]}};
+ let liked=likedList().includes(n.id);
+ const paint=()=>{$('#vw').textContent='👁 '+views.toLocaleString('hi-IN')+' बार पढ़ी गई';$('#lkn').textContent=likes.toLocaleString('hi-IN');$('#lki').textContent=liked?'❤️':'🤍';$('#lk').classList.toggle('on',liked);$('#lk').setAttribute('aria-pressed',liked)};
+ paint();
+ let seen=null;try{seen=sessionStorage.getItem('ah_v_'+n.id)}catch(e){}
+ if(!seen){rpc('increment_view',{p_id:n.id}).then(v=>{if(typeof v==='number'){views=v;paint()}try{sessionStorage.setItem('ah_v_'+n.id,'1')}catch(e){}}).catch(()=>{})}
+ $('#lk').onclick=async()=>{const b=$('#lk');b.disabled=true;
+  try{const r=await rpc('toggle_like',{p_id:n.id,p_visitor:vid});likes=r.likes;liked=r.liked;const a=likedList().filter(x=>x!==n.id);if(liked)a.push(n.id);ls('ah_liked',JSON.stringify(a));$('#engst').textContent='';paint()}
+  catch(e){$('#engst').textContent='पसंद दर्ज नहीं हुई: '+e.message}
+  b.disabled=false};
+ let isEd=false,cs=[];
+ const rc=()=>{$('#cmn').textContent=cs.length;const L=$('#clist');L.innerHTML='';
+  if(!cs.length){L.innerHTML='<p class="meta">अभी कोई टिप्पणी नहीं। पहली टिप्पणी आप करें।</p>';return}
+  cs.forEach(c=>{const d=document.createElement('div');d.className='cm';const h=document.createElement('div');h.className='ch';
+   const b=document.createElement('b');b.textContent=c.name;const m=document.createElement('span');m.className='meta';m.textContent=' · '+fd(c.created)+', '+ft(c.created);h.append(b,m);
+   if(isEd){const x=document.createElement('button');x.className='btn alt';x.textContent='हटाएँ';x.onclick=async()=>{if(!confirm('यह टिप्पणी हटाएँ?'))return;const r=await AHSB.from('comments').delete().eq('id',c.id).select('id');if(r.error||!r.data.length){alert('टिप्पणी हटाई नहीं जा सकी');return}cs=cs.filter(z=>z.id!==c.id);rc()};h.append(x)}
+   const p=document.createElement('p');p.textContent=c.body;d.append(h,p);L.append(d)})};
+ (async()=>{try{const r=await fetch(U+'/rest/v1/comments?select=id,name,body,created&post_id=eq.'+n.id+'&order=created.asc&limit=200',{headers:H});if(!r.ok)throw new Error();cs=await r.json()}catch(e){cs=[];$('#cst').textContent='टिप्पणियाँ लोड नहीं हो सकीं। (Supabase में likes-comments.sql चलाई है?)'}rc()})();
+ if(window.AHSB)AHSB.auth.getSession().then(({data})=>{if(data.session){isEd=true;rc()}});
+ $('#cname').value=ls('ah_cname')||'';
+ $('#cf').onsubmit=async e=>{e.preventDefault();const st=$('#cst');
+  if($('#chp').value)return;
+  const nm=$('#cname').value.trim(),bd=$('#cmsg').value.trim();
+  if(nm.length<1||nm.length>60){st.textContent='कृपया अपना नाम लिखें (60 अक्षर तक)।';return}
+  if(bd.length<2||bd.length>1000){st.textContent='टिप्पणी 2 से 1000 अक्षर की होनी चाहिए।';return}
+  if(Date.now()-(+ls('ah_clast')||0)<30000){st.textContent='कृपया 30 सेकंड बाद दोबारा टिप्पणी करें।';return}
+  const btn=$('#csend');btn.disabled=true;st.textContent='भेज रहे हैं…';
+  try{const c=await rpc('add_comment',{p_id:n.id,p_name:nm,p_body:bd});cs.push({id:c.id,name:c.name,body:c.body,created:c.created});ls('ah_cname',nm);ls('ah_clast',String(Date.now()));$('#cmsg').value='';st.textContent='✔ आपकी टिप्पणी जुड़ गई।';rc()}
+  catch(x){st.textContent='✖ टिप्पणी नहीं जुड़ी: '+x.message}
+  btn.disabled=false};
 }
 });
 </script>
