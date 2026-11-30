@@ -7,6 +7,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&family=Yatra+One&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+dialog{max-width:680px;width:calc(100% - 24px);border:0;border-radius:14px;padding:0;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(40,5,10,.7)}
+dialog form{padding:20px 22px;display:grid;gap:12px;max-height:85vh;overflow:auto}
+dialog h2{color:var(--red);margin:0;font-size:26px}
+dialog label{font-weight:700;font-size:15px}
+dialog input,dialog textarea,dialog select{width:100%;font:inherit;padding:9px 12px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+dialog textarea{min-height:140px;resize:vertical}
+dialog .chk{display:flex;gap:8px;align-items:center}dialog .chk input{width:auto}
+.erow{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+</style>
 </head>
 <body>
 <div id="hdr"></div>
@@ -27,6 +38,7 @@
     <button class="btn" id="wa">WhatsApp पर भेजें</button>
     <button class="btn ghost" id="copy">लिंक कॉपी करें</button>
     <button class="btn ghost" id="print">प्रिंट करें</button>
+    <button class="btn alt" id="editbtn" hidden>✎ यह खबर संपादित करें</button>
    </div>
   </article>
   <aside>
@@ -39,7 +51,24 @@
   <div class="grid" id="prev"></div>
  </section>
 </main>
+<dialog id="ed"><form id="edform" novalidate onsubmit="return false">
+ <h2>खबर संपादित करें</h2>
+ <div><label for="edcat">श्रेणी</label><select id="edcat"></select></div>
+ <div><label for="edtitle">मुख्य शीर्षक</label><input id="edtitle"></div>
+ <div><label for="edsub">उप-शीर्षक</label><input id="edsub"></div>
+ <div><label for="edrep">रिपोर्टर का नाम</label><input id="edrep"></div>
+ <div><label for="edurl">फ़ोटो का URL</label><input id="edurl" placeholder="images/khabar1.jpg या https://..."></div>
+ <div><label for="edimg">या नई फ़ोटो चुनें</label><input id="edimg" type="file" accept="image/*"></div>
+ <div><label for="edcap">फ़ोटो का कैप्शन</label><input id="edcap"></div>
+ <div><label for="edbody">खबर का विवरण (बदल सकते हैं)</label><textarea id="edbody" style="min-height:200px"></textarea></div>
+ <div><label for="edadd">📌 अपडेट / अतिरिक्त जानकारी जोड़ें (खबर के अंत में तारीख-समय के साथ जुड़ेगी)</label><textarea id="edadd"></textarea></div>
+ <label class="chk"><input type="checkbox" id="edpub" checked> सार्वजनिक रूप से प्रकाशित रखें</label>
+ <label class="chk"><input type="checkbox" id="ednow"> तारीख-समय अभी का कर दें</label>
+ <div id="edst" role="status" style="font-weight:700;color:var(--red)"></div>
+ <div class="erow"><button type="button" class="btn ghost" id="edcancel">रद्द करें</button><button type="submit" class="btn" id="edsave">बदलाव सहेजें</button></div>
+</form></dialog>
 <div id="ftr"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
 <script src="app.js"></script>
 <script>
@@ -61,6 +90,38 @@ tick();setInterval(tick,1000);
 $('#wa').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(n.title+' '+location.href),'_blank','noopener');
 $('#copy').onclick=async()=>{const b=$('#copy');try{await navigator.clipboard.writeText(location.href);b.textContent='कॉपी हो गया'}catch(e){b.textContent='कॉपी नहीं हुआ'}setTimeout(()=>b.textContent='लिंक कॉपी करें',2000)};
 $('#print').onclick=()=>window.print();
+
+/* संपादक के लिए: खबर पेज पर संपादन (सिर्फ़ लॉगिन होने पर बटन दिखता है) */
+if(window.supabase&&window.AH_CONFIG&&AH_CONFIG.url&&!AH_CONFIG.url.includes('YOUR')&&/^[0-9a-f-]{36}$/.test(n.id)){
+ const sb=supabase.createClient(AH_CONFIG.url,AH_CONFIG.key),ed=$('#ed');let blob=null;
+ sb.auth.getSession().then(({data})=>{if(data.session)$('#editbtn').hidden=false});
+ $('#edcat').innerHTML=Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+ $('#editbtn').onclick=()=>{
+  $('#edcat').value=n.cat;$('#edtitle').value=n.title;$('#edsub').value=n.subtitle||'';$('#edrep').value=n.rep;$('#edcap').value=n.cap||'';
+  $('#edurl').value=n.img.startsWith('data:')?'':n.img;$('#edbody').value=n.body;$('#edadd').value='';
+  $('#edpub').checked=true;$('#ednow').checked=false;$('#edst').textContent='';blob=null;$('#edimg').value='';ed.showModal()};
+ $('#edcancel').onclick=()=>ed.close();
+ $('#edimg').onchange=e=>{const f=e.target.files[0];if(!f)return;const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1200/im.width),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(b=>{blob=b},'image/jpeg',.8)};im.src=fr.result};fr.readAsDataURL(f)};
+ $('#edform').onsubmit=async e=>{
+  e.preventDefault();const st=$('#edst'),btn=$('#edsave');
+  const t=$('#edtitle').value.trim(),r=$('#edrep').value.trim();let b=$('#edbody').value.trim();const add=$('#edadd').value.trim(),iu=$('#edurl').value.trim();
+  if(t.length<3||r.length<2||b.length<20){st.textContent='शीर्षक, रिपोर्टर और विवरण (कम से कम 20 अक्षर) भरें।';return}
+  if(iu&&!/^(https:\/\/|images\/)/.test(iu)){st.textContent='फ़ोटो का URL https:// या images/ से शुरू होना चाहिए।';return}
+  const now=new Date();
+  if(add)b+='\n\n📌 अपडेट ('+fd(now)+', '+ft(now)+'): '+add;
+  btn.disabled=true;st.textContent='सहेज रहे हैं…';
+  try{
+   let img=iu;
+   if(blob){const path=Date.now()+'.jpg';const u=await sb.storage.from('news-images').upload(path,blob,{contentType:'image/jpeg'});if(u.error)throw u.error;img=sb.storage.from('news-images').getPublicUrl(path).data.publicUrl}
+   const row={cat:$('#edcat').value,title:t,subtitle:$('#edsub').value.trim(),rep:r,cap:$('#edcap').value.trim(),body:b,img:img||null,published:$('#edpub').checked};
+   if($('#ednow').checked)row.dt=now.toISOString();
+   const res=await sb.from('posts').update(row).eq('id',n.id).select('id');
+   if(res.error)throw res.error;
+   if(!res.data||!res.data.length)throw new Error('अपडेट नहीं हुआ। दोबारा लॉगिन करके देखें।');
+   location.reload();
+  }catch(x){st.textContent='✖ '+(x.message||x);btn.disabled=false}
+ };
+}
 });
 </script>
 </body>
