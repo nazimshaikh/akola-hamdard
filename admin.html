@@ -22,10 +22,15 @@
 .note{background:var(--bg);border-left:5px solid var(--yellow);padding:10px 14px;border-radius:6px;font-size:15px}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--red);color:var(--yellow2);padding:10px 20px;border-radius:30px;font-weight:700;display:none;z-index:50}
 </style>
+<script>
+function ahErr(m){var d=document.getElementById('jserr');if(!d){d=document.createElement('div');d.id='jserr';d.style.cssText='background:#c4162a;color:#fff;padding:10px 14px;font-weight:700;position:sticky;top:0;z-index:99';(document.body||document.documentElement).insertBefore(d,(document.body||document.documentElement).firstChild)}d.textContent='JS त्रुटि: '+m}
+addEventListener('error',function(e){ahErr(e.message+' ('+String(e.filename||'').split('/').pop()+':'+e.lineno+')')});
+addEventListener('unhandledrejection',function(e){ahErr(String(e.reason&&e.reason.message||e.reason))});
+</script>
 </head>
 <body>
 <header class="site"><div class="wrap"><div class="bar">
- <a class="logo" href="index.html"><b>अ</b><span>अकोला हमदर्द<small>एडमिन डैशबोर्ड</small></span></a>
+ <a class="logo" href="index.html"><b>ह</b><span>अकोला हमदर्द<small>एडमिन डैशबोर्ड</small></span></a>
  <div class="row" style="flex:none;min-width:0"><button class="btn ghost" id="out" hidden>लॉग आउट</button><a class="btn alt" href="index.html" style="min-width:0">साइट देखें</a></div></div></div></header>
 <main class="wrap">
 <div class="pn" id="cfg" hidden style="margin:26px 0"><h2>पहले सेटअप करें</h2><p><code>config.js</code> में अपना Supabase URL और anon key डालें। पूरा तरीका <code>SETUP.md</code> में है।</p></div>
@@ -39,19 +44,20 @@
 <div class="dash">
  <div class="pn">
   <h2 id="ftitle">नई पोस्ट जोड़ें</h2>
-  <form id="f" novalidate>
+  <form id="f" novalidate onsubmit="return false">
    <div class="row"><div><label for="cat">श्रेणी</label><select id="cat"></select></div>
    <div><label for="rep">रिपोर्टर का नाम</label><input id="rep" autocomplete="off"><div class="err" data-for="rep"></div></div></div>
    <div><label for="title">मुख्य शीर्षक</label><input id="title"><div class="err" data-for="title"></div></div>
    <div><label for="sub">उप-शीर्षक</label><input id="sub"></div>
    <div><label for="img">मुख्य फ़ोटो</label><input id="img" type="file" accept="image/*"></div>
- <!--  <div><label for="iurl">या फ़ोटो का URL (GitHub/साइट से)</label><input id="iurl" placeholder="images/khabar1.jpg  या  https://..."><div class="err" data-for="iurl"></div></div>
-   <div><label for="cap">फ़ोटो का कैप्शन</label><input id="cap"></div>-->
+   <div><label for="iurl">या फ़ोटो का URL (GitHub/साइट से)</label><input id="iurl" placeholder="images/khabar1.jpg  या  https://..."><div class="err" data-for="iurl"></div></div>
+   <div><label for="cap">फ़ोटो का कैप्शन</label><input id="cap"></div>
    <div><label for="body">खबर का विवरण (नए पैराग्राफ़ के लिए खाली पंक्ति छोड़ें)</label><textarea id="body" style="min-height:200px"></textarea><div class="err" data-for="body"></div></div>
    <label><input type="checkbox" id="pub" checked style="width:auto"> तुरंत सार्वजनिक प्रकाशित करें</label>
    <label id="nowl" hidden><input type="checkbox" id="now" style="width:auto"> तारीख-समय अभी का कर दें</label>
    <div class="row"><button class="btn" type="submit" id="save">प्रकाशित करें</button><button class="btn ghost" type="button" id="clearbtn">साफ़ करें</button></div>
    <div class="meta">तारीख और समय सर्वर से अपने आप दर्ज होता है।</div>
+   <div id="st" role="status" style="font-weight:700"></div>
   </form>
  </div>
  <div class="pn pv"><h2>लाइव प्रीव्यू (खबर पेज जैसा)</h2>
@@ -69,6 +75,7 @@
 <script>
 const $=s=>document.querySelector(s),C=window.AH_CONFIG||{};
 let sb,posts=[],editId=null,imgBlob=null,imgPrev='',keepImg='',keepDt=null,loaded=false;
+const status=(h,err)=>{const e=$('#st');e.innerHTML=h;e.style.color=err?'#d3182c':'var(--red)'};
 const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2800)};
 $('#cat').innerHTML=Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
 try{$('#rep').value=localStorage.getItem('ah_rep')||''}catch(e){}
@@ -97,7 +104,7 @@ $('#f').onsubmit=async e=>{
  e.preventDefault();let ok=true;
  [['title',3,'कृपया मुख्य शीर्षक लिखें।'],['rep',2,'रिपोर्टर का नाम ज़रूरी है।'],['body',20,'विवरण कम से कम 20 अक्षर का होना चाहिए।']].forEach(([i,m,msg])=>{const b=$('#'+i).value.trim().length<m;document.querySelector(`[data-for=${i}]`).textContent=b?msg:'';if(b)ok=false});
  if(!ok)return;
- const btn=$('#save');btn.disabled=true;btn.textContent='सहेज रहे हैं…';
+ status('');const btn=$('#save');btn.disabled=true;btn.textContent='सहेज रहे हैं…';
  try{
   let img=keepImg;const iu=$('#iurl').value.trim();
   if(iu&&!/^(https:\/\/|images\/)/.test(iu)){document.querySelector('[data-for=iurl]').textContent='URL https:// या images/ से शुरू होना चाहिए।';throw new Error('फ़ोटो का URL सही नहीं है')}
@@ -106,12 +113,17 @@ $('#f').onsubmit=async e=>{
   const row={cat:$('#cat').value,title:$('#title').value.trim(),subtitle:$('#sub').value.trim(),rep:$('#rep').value.trim(),cap:$('#cap').value.trim(),body:$('#body').value.trim(),img,published:$('#pub').checked};
   let r;
   if(editId){if($('#now').checked)row.dt=new Date().toISOString();r=await sb.from('posts').update(row).eq('id',editId)}
-  else r=await sb.from('posts').insert(row);
+  else r=await sb.from('posts').insert(row).select('id').single();
   if(r.error)throw r.error;
   try{localStorage.setItem('ah_rep',row.rep)}catch(x){}
+  const nid=editId||(r.data&&r.data.id);
   toast(row.published?'पोस्ट सार्वजनिक रूप से प्रकाशित हो गई':'पोस्ट ड्राफ़्ट में सहेजी गई');
   clearForm();await list();
- }catch(err){toast('त्रुटि: '+(err.message||'सहेज नहीं सका'))}
+  let warn='';
+  if(row.published&&nid){try{const pr=await fetch(C.url+'/rest/v1/posts?select=id&id=eq.'+encodeURIComponent(nid),{headers:{apikey:C.key,Authorization:'Bearer '+C.key}});const pj=await pr.json();if(!pr.ok)warn=(pj.message||JSON.stringify(pj));else if(!pj.length)warn='सार्वजनिक (anon) पढ़ने की अनुमति नहीं मिली'}catch(x){warn=String(x.message||x)}}
+  if(warn)status('⚠ पोस्ट सेव हो गई, पर जनता को नहीं दिख रही: '+esc(warn)+'। README का पूरा SQL (grant + policy) दोबारा चलाएँ।',true);
+  else status('✔ '+(row.published?'प्रकाशित हो गई। ':'ड्राफ़्ट में सहेजी गई। ')+(nid?'<a href="news.html?id='+encodeURIComponent(nid)+'" target="_blank" rel="noopener">पोस्ट देखें</a>':''));
+ }catch(err){const m=err.message||'सहेज नहीं सका';toast('त्रुटि: '+m);status('✖ पोस्ट सहेजी नहीं गई: '+esc(m)+(err.hint?' ('+esc(err.hint)+')':''),true)}
  finally{btn.disabled=false;btn.textContent=editId?'बदलाव सहेजें':'प्रकाशित करें'}
 };
 async function list(){
