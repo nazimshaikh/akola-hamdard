@@ -12,7 +12,7 @@ h1,h2,h3{font-family:var(--brand);font-weight:400;line-height:1.35;margin:0 0 .5
 /* header */
 .top{background:var(--red2);color:#ffe9a8;font-size:14px}
 .top .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:5px;padding-bottom:5px}
-header.site{position:sticky;top:0;z-index:20;background: background: #051566;border-bottom:5px solid var(--red)}
+header.site{position:sticky;top:0;z-index:20;background:#051566;border-bottom:5px solid var(--red)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--red2)}
 .logo b{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--red);color:var(--yellow);font:400 28px var(--brand);box-shadow:0 0 0 3px var(--red2) inset}
