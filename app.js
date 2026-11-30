@@ -29,7 +29,7 @@ const card=n=>`<a class="card" href="news.html?id=${n.id}"><img src="${esc(n.img
 function chrome(active){
  document.getElementById('hdr').innerHTML=`<div class="top"><div class="wrap"><span id="today"></span><span>akolahamdardnewspaper@gmail.com</span></div></div>
  <header class="site"><div class="wrap"><div class="bar">
-  <a class="logo" href="index.html" aria-label="अकोला हमदर्द"><img src="/akola-hamdard-logo.png" alt="akola hamdard logo"/></a>
+  <a class="logo" href="index.html" aria-label="अकोला हमदर्द"><img src="/akola-hamdrad-logo.png" alt="akola hamdard logo"/></a>
   <button class="btn" id="menu" aria-expanded="false" aria-controls="nav">मेनू</button></div>
   <nav id="nav" aria-label="मुख्य मेनू"><ul>
    <li><a href="index.html" class="${active==='home'?'on':''}">मुख्यपृष्ठ</a></li>
