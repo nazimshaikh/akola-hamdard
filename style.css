@@ -24,6 +24,56 @@ nav a:hover,nav a.on{background:var(--red);color:var(--yellow2)}
 .btn{font:700 15px var(--sans);border:0;border-radius:8px;padding:9px 18px;background:var(--red);color:var(--yellow2);cursor:pointer;text-decoration:none;display:inline-block}
 .btn:hover{background:var(--red2)}.btn.alt{background:var(--yellow);color:var(--red2)}.btn.ghost{background:transparent;border:2px solid var(--red);color:var(--red)}
 #menu{display:none}
+
+.social-icons {
+            display: flex;
+            gap: 15px;
+            list-style: none;
+        }
+
+        .social-icons li a {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #fff;
+            border-radius: 50%;
+            font-size: 22px;
+            color: #333;
+            text-decoration: none;
+            transition: 0.3s ease;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Facebook */
+        .social-icons li a.facebook:hover {
+            background: #1877F2;
+            color: #fff;
+            transform: translateY(-5px);
+        }
+
+        /* Instagram */
+        .social-icons li a.instagram:hover {
+            background: #E1306C;
+            color: #fff;
+            transform: translateY(-5px);
+        }
+
+        /* YouTube */
+        .social-icons li a.youtube:hover {
+            background: #FF0000;
+            color: #fff;
+            transform: translateY(-5px);
+        }
+
+        /* WhatsApp */
+        .social-icons li a.whatsapp:hover {
+            background: #25D366;
+            color: #fff;
+            transform: translateY(-5px);
+        }
+
 @media (max-width:860px){#menu{display:inline-block}
  nav{position:absolute;left:0;right:0;top:100%;background:var(--yellow);border-bottom:5px solid var(--red);display:none}
  nav.open{display:block}nav ul{flex-direction:column;padding:8px 18px 14px}header.site .wrap{position:relative}}
