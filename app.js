@@ -39,7 +39,37 @@ function chrome(active){
  <div class="ticker"><strong>ताज़ा खबर</strong><div><p>${NEWS.slice(0,6).map(n=>esc(n.title)).join('   ◆   ')}</p></div></div>`;
  document.getElementById('ftr').innerHTML=`<footer class="site"><div class="wrap"><div class="fg">
   <div><h3>अकोला हमदर्द</h3><p>अकोला की खबरें, अकोला की ज़ुबानी। सच, निष्पक्षता और जनसेवा हमारी पहचान है।</p></div>
-  <div><h3>श्रेणियाँ</h3><ul>${Object.entries(CATS).map(([k,v])=>`<li><a href="latest.html?cat=${k}">${v}</a></li>`).join('')}</ul></div>
+  <div>
+
+    <ul class="social-icons">
+ 
+          <li>
+            <a href="https://chat.whatsapp.com/KeMhCm5PbJaDE7nybOMsmr?s=sh&p=a&iam=2" class="whatsapp" target="_blank" aria-label="WhatsApp">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+        </li>
+        <li>
+            <a href="https://www.youtube.com/@aaptaknews247" class="youtube" target="_blank" aria-label="YouTube">
+                <i class="fab fa-youtube"></i>
+            </a>
+        </li>
+
+       <li>
+            <a href="https://chat.whatsapp.com/KeMhCm5PbJaDE7nybOMsmr?s=sh&p=a&iam=2" class="instagram" target="_blank" aria-label="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+        </li>
+              <li>
+            <a href="https://chat.whatsapp.com/KeMhCm5PbJaDE7nybOMsmr?s=sh&p=a&iam=2" class="facebook" target="_blank" aria-label="Facebook">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+        </li>
+        
+ </ul>
+
+</div>
+
+
   <div><h3>जल्दी जाएँ</h3><ul><li><a href="index.html#about">हमारे बारे में</a></li><li><a href="index.html#team">टीम</a></li><li><a href="index.html#contact">संपर्क</a></li><li><a href="index.html#address">पता</a></li></ul></div>
   </div><div class="copy">© ${new Date().getFullYear()} अकोला हमदर्द। सर्वाधिकार सुरक्षित।</div></div></footer>`;
  document.getElementById('today').textContent=new Date().toLocaleDateString('hi-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
