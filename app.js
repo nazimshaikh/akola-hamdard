@@ -27,7 +27,7 @@ const fd=i=>new Date(i).toLocaleDateString('hi-IN',{day:'numeric',month:'long',y
 const ft=i=>new Date(i).toLocaleTimeString('hi-IN',{hour:'2-digit',minute:'2-digit',hour12:true});
 const card=n=>`<a class="card" href="news.html?id=${n.id}"><img src="${esc(n.img)}" alt="" loading="lazy"><div class="in"><span class="tag">${CATS[n.cat]}</span><h3>${esc(n.title)}</h3><div class="meta">${fd(n.dt)}, ${ft(n.dt)}</div></div></a>`;
 function chrome(active){
- document.getElementById('hdr').innerHTML=`<div class="top"><div class="wrap"><span id="today"></span><span>akolahamdardnews@gmail.com</span></div></div>
+ document.getElementById('hdr').innerHTML=`<div class="top"><div class="wrap"><span id="today"></span><span>akolahamdardnewspaper@gmail.com</span></div></div>
  <header class="site"><div class="wrap"><div class="bar">
   <a class="logo" href="index.html" aria-label="अकोला हमदर्द"><img src="/akola-logo.jpg" alt="akola hamdard logo"/></a>
   <button class="btn" id="menu" aria-expanded="false" aria-controls="nav">मेनू</button></div>
