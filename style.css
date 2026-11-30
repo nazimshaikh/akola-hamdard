@@ -19,7 +19,7 @@ header.site{position:sticky;top:0;z-index:20;background:#051566;border-bottom:5p
 .logo span{font:400 clamp(28px,6vw,44px)/1 var(--brand);color:var(--red);text-shadow:2px 2px 0 rgba(255,255,255,.55);letter-spacing:.5px}
 .logo small{display:block;font:700 12px var(--sans);color:var(--red2);text-shadow:none;margin-top:4px;letter-spacing:0}
 nav ul{list-style:none;display:flex;gap:2px;margin:0;padding:0}
-nav a{display:block;padding:8px 13px;text-decoration:none;font-weight:700;border-radius:6px;color:var(--red2)}
+nav a{display:block;padding:8px 13px;text-decoration:none;font-weight:700;border-radius:6px;color:#fff;}
 nav a:hover,nav a.on{background:var(--red);color:var(--yellow2)}
 .btn{font:700 15px var(--sans);border:0;border-radius:8px;padding:9px 18px;background:var(--red);color:var(--yellow2);cursor:pointer;text-decoration:none;display:inline-block}
 .btn:hover{background:var(--red2)}.btn.alt{background:var(--yellow);color:var(--red2)}.btn.ghost{background:transparent;border:2px solid var(--red);color:var(--red)}
