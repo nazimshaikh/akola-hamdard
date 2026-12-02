@@ -50,7 +50,7 @@ dialog .chk{display:flex;gap:8px;align-items:center}dialog .chk input{width:auto
     <button class="btn alt" id="editbtn" hidden>✎ यह खबर संपादित करें</button>
    </div>
   <div class="engage" id="engage" hidden>
-    <!--<span id="vw">👁 0</span>-->
+   <!-- <span id="vw">👁 0</span>-->
     <button class="btn ghost" id="lk" aria-pressed="false"><span id="lki">🤍</span> पसंद करें (<span id="lkn">0</span>)</button>
     <span>💬 <span id="cmn">0</span> टिप्पणियाँ</span>
    </div>
@@ -69,7 +69,7 @@ dialog .chk{display:flex;gap:8px;align-items:center}dialog .chk input{width:auto
   </article>
   <aside>
    <div class="bx"><h2>अभी का समय</h2><p style="font:400 30px var(--brand);color:var(--red);margin:.3em 0 0" id="clock"></p><div class="meta" id="cdate"></div></div>
-   <div class="bx"><h2>संपर्क</h2><p style="margin:.5em 0;font-size:16px">खबर भेजें: akolahamdardnewspaper@gmail.com<br>फ़ोन: +91 9850469377 / +91 8421068392</p></div>
+   <div class="bx"><h2>संपर्क</h2><p style="margin:.5em 0;font-size:16px">खबर भेजें: news@akolahamdard.example<br>फ़ोन: +91 00000 00000</p></div>
   </aside>
  </div>
  <section class="more" style="padding-top:20px">
@@ -83,7 +83,7 @@ dialog .chk{display:flex;gap:8px;align-items:center}dialog .chk input{width:auto
  <div><label for="edtitle">मुख्य शीर्षक</label><input id="edtitle"></div>
  <div><label for="edsub">उप-शीर्षक</label><input id="edsub"></div>
  <div><label for="edrep">रिपोर्टर का नाम</label><input id="edrep"></div>
- <!--<div><label for="edurl">फ़ोटो का URL</label><input id="edurl" placeholder="images/khabar1.jpg या https://..."></div>-->
+ <div><label for="edurl">फ़ोटो का URL</label><input id="edurl" placeholder="images/khabar1.jpg या https://..."></div>
  <div><label for="edimg">या नई फ़ोटो चुनें</label><input id="edimg" type="file" accept="image/*"></div>
  <div><label for="edcap">फ़ोटो का कैप्शन</label><input id="edcap"></div>
  <div><label for="edbody">खबर का विवरण (बदल सकते हैं)</label><textarea id="edbody" style="min-height:200px"></textarea></div>
@@ -113,8 +113,9 @@ document.title=n.title+' | अकोला हमदर्द';
 $('#prev').innerHTML=NEWS.filter(x=>x.id!==n.id).slice(0,4).map(card).join('');
 const tick=()=>{const d=new Date();$('#clock').textContent=d.toLocaleTimeString('hi-IN');$('#cdate').textContent=fd(d)};
 tick();setInterval(tick,1000);
-$('#wa').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(n.title+' '+location.href),'_blank','noopener');
-$('#copy').onclick=async()=>{const b=$('#copy');try{await navigator.clipboard.writeText(location.href);b.textContent='कॉपी हो गया'}catch(e){b.textContent='कॉपी नहीं हुआ'}setTimeout(()=>b.textContent='लिंक कॉपी करें',2000)};
+const shareUrl=/^[0-9a-f-]{36}$/.test(n.id)?location.origin+'/share/'+n.id:location.href;
+$('#wa').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(n.title+' '+shareUrl),'_blank','noopener');
+$('#copy').onclick=async()=>{const b=$('#copy');try{await navigator.clipboard.writeText(shareUrl);b.textContent='कॉपी हो गया'}catch(e){b.textContent='कॉपी नहीं हुआ'}setTimeout(()=>b.textContent='लिंक कॉपी करें',2000)};
 $('#print').onclick=()=>window.print();
 
 /* संपादक के लिए: खबर पेज पर संपादन (सिर्फ़ लॉगिन होने पर बटन दिखता है) */
